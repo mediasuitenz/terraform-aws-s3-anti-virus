@@ -160,6 +160,11 @@ resource "aws_s3_bucket_notification" "main_scan" {
   count  = length(var.av_scan_buckets)
   bucket = element(data.aws_s3_bucket.main_scan.*.id, count.index)
 
+  # This resource owns the bucket's whole notification configuration. Set this when something else
+  # needs S3 events in EventBridge (e.g. GuardDuty Malware Protection for S3), or every apply turns
+  # them off again.
+  eventbridge = var.av_scan_buckets_eventbridge
+
   lambda_function {
     id                  = element(data.aws_s3_bucket.main_scan.*.id, count.index)
     lambda_function_arn = aws_lambda_function.main_scan.arn
