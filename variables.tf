@@ -123,6 +123,12 @@ variable "av_status_post_url" {
   default     = ""
 }
 
+variable "av_scan_buckets_eventbridge" {
+  description = "Also send the scanned buckets' S3 events to Amazon EventBridge."
+  type        = bool
+  default     = false
+}
+
 variable "av_status_post_key_secret_name" {
   description = "Name of the API Key to post the results."
   type        = string
